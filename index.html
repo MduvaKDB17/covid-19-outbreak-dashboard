@@ -6,10 +6,13 @@
     <title>Covid-19 Early Outbreak Dashboard</title>
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:,">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
 
     <script src="js/data.js" defer></script>
+    <script src="js/charts.js" defer></script>
     <script src="js/app.js" defer></script>
-    <link rel="icon" href="data:,">
 </head>
 
 <body>
@@ -49,6 +52,14 @@
                 <p id="active-cases">0</p>
             </div>
 
+        </section>
+
+        <section class="charts">
+            <h2>Confirmed Cases Over Time</h2>
+
+            <div class="chart-container">
+            <canvas id="confirmed-chart"></canvas>
+            </div>
         </section>
 
     </main>

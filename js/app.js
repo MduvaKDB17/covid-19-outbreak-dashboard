@@ -19,6 +19,7 @@ function handleCountrySelection(countries) {
 
         if (selectedCode === "") {
             console.log("No country selected");
+            clearConfirmedChart();
             return;
         }
 
@@ -27,6 +28,8 @@ function handleCountrySelection(countries) {
         });
 
         console.log(selectedCountry);
+
+        renderConfirmedChart(selectedCountry);
     });
 }
 
