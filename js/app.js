@@ -11,6 +11,36 @@ function populateCountryDropdown(countries) {
     });
 }
 
+function updateMetrics(country) {
+    const latestRecord = country.data[country.data.length - 1];
+
+    const activeCases = latestRecord.confirmed -
+                        latestRecord.deaths -
+                        latestRecord.recovered;
+
+    document.getElementById("confirmed-cases").textContent =
+        latestRecord.confirmed.toLocaleString("en-ZA");
+
+    document.getElementById("deaths").textContent =
+        latestRecord.deaths.toLocaleString("en-ZA");
+
+    document.getElementById("recoveries").textContent =
+        latestRecord.recovered.toLocaleString("en-ZA");
+
+    document.getElementById("active-cases").textContent =
+        activeCases.toLocaleString("en-ZA");
+}
+
+function resetMetrics() {
+    document.getElementById("confirmed-cases").textContent = "0";
+
+    document.getElementById("deaths").textContent = "0";
+
+    document.getElementById("recoveries").textContent = "0";
+
+    document.getElementById("active-cases").textContent = "0";
+}
+
 function handleCountrySelection(countries) {
     const countrySelect = document.getElementById("country-select");
 
@@ -19,7 +49,13 @@ function handleCountrySelection(countries) {
 
         if (selectedCode === "") {
             console.log("No country selected");
+
             clearConfirmedChart();
+
+            clearNewCasesChart();
+
+            resetMetrics();
+
             return;
         }
 
@@ -30,6 +66,10 @@ function handleCountrySelection(countries) {
         console.log(selectedCountry);
 
         renderConfirmedChart(selectedCountry);
+
+        renderNewCasesChart(selectedCountry);
+
+        updateMetrics(selectedCountry);
     });
 }
 

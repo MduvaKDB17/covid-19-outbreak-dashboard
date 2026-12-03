@@ -1,11 +1,26 @@
 let confirmedChart = null;
+let newCasesChart = null;
 
 function renderConfirmedChart(country) {
 
-    const chartData = country.data.map(function(record) {
+    const confirmedData = country.data.map(function(record) {
         return {
             x: Date.parse(record.date),
             y: record.confirmed
+        };
+    });
+
+    const deathsData = country.data.map(function(record) {
+        return {
+            x: Date.parse(record.date),
+            y: record.deaths
+        };
+    });
+
+    const recoveredData = country.data.map(function(record) {
+        return {
+            x: Date.parse(record.date),
+            y: record.recovered
         };
     });
 
@@ -17,13 +32,29 @@ function renderConfirmedChart(country) {
         type: "line",
 
         data: {
-            datasets: [{
-                label: country.country + " - Confirmed Cases",
-                data: chartData,
-                borderColor: "blue",
-                borderWidth: 2,
-                fill: false
-            }]
+            datasets: [
+                {
+                    label: "Confirmed Cases",
+                    data: confirmedData,
+                    borderColor: "blue",
+                    borderWidth: 2,
+                    fill: false
+                },
+                {
+                    label: "Deaths",
+                    data: deathsData,
+                    borderColor: "red",
+                    borderWidth: 2,
+                    fill: false
+                },
+                {
+                    label: "Recoveries",
+                    data: recoveredData,
+                    borderColor: "green",
+                    borderWidth: 2,
+                    fill: false
+                }
+            ]
         },
 
         options: {
@@ -31,6 +62,11 @@ function renderConfirmedChart(country) {
             maintainAspectRatio: false,
 
             plugins: {
+                title: {
+                    display: true,
+                    text: country.country + " - Cumulative Statistics"
+                },
+
                 tooltip: {
                     callbacks: {
                         title: function(items) {
@@ -54,7 +90,8 @@ function renderConfirmedChart(country) {
 
                     ticks: {
                         callback: function(value) {
-                            return new Date(value).toISOString().slice(0, 10);
+                            return new Date(value)
+                                .toISOString().slice(0, 10);
                         }
                     }
                 },
@@ -64,7 +101,7 @@ function renderConfirmedChart(country) {
 
                     title: {
                         display: true,
-                        text: "Confirmed Cases"
+                        text: "Cumulative Cases"
                     }
                 }
             }
@@ -76,5 +113,83 @@ function clearConfirmedChart() {
     if (confirmedChart !== null) {
         confirmedChart.destroy();
         confirmedChart = null;
+    }
+}
+
+function renderNewCasesChart(country) {
+
+    const labels = [];
+    const newCasesData = [];
+
+    for (let i = 1; i < country.data.length; i++) {
+
+        const currentRecord = country.data[i];
+        const previousRecord = country.data[i - 1];
+
+        const newCases = currentRecord.confirmed -
+                         previousRecord.confirmed;
+
+        labels.push(
+            previousRecord.date + " to " + currentRecord.date
+        );
+
+        newCasesData.push(newCases);
+    }
+
+    const canvas = document.getElementById("new-cases-chart");
+
+    clearNewCasesChart();
+
+    newCasesChart = new Chart(canvas, {
+        type: "bar",
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: "New Confirmed Cases",
+                data: newCasesData,
+                backgroundColor: "rgba(54, 162, 235, 0.6)",
+                borderColor: "rgb(54, 162, 235)",
+                borderWidth: 1
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                title: {
+                    display: true,
+                    text: country.country + " - New Confirmed Cases"
+                }
+            },
+
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: "Reporting Period"
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+
+                    title: {
+                        display: true,
+                        text: "New Confirmed Cases"
+                    }
+                }
+            }
+        }
+    });
+}
+
+function clearNewCasesChart() {
+    if (newCasesChart !== null) {
+        newCasesChart.destroy();
+        newCasesChart = null;
     }
 }

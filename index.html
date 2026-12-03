@@ -55,11 +55,24 @@
         </section>
 
         <section class="charts">
-            <h2>Confirmed Cases Over Time</h2>
+
+            <h2>Cumulative COVID-19 Statistics Over Time</h2>
 
             <div class="chart-container">
-            <canvas id="confirmed-chart"></canvas>
+                <canvas id="confirmed-chart"></canvas>
             </div>
+
+            <h2>New Confirmed Cases Between Recorded Dates</h2>
+
+            <p>
+                New cases are calculated between consecutive recorded dates
+                because daily observations are not available in the dataset.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="new-cases-chart"></canvas>
+            </div>
+
         </section>
 
     </main>
