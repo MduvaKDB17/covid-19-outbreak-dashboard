@@ -1,0 +1,317 @@
+/* Global styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+
+/* Dashboard header */
+
+.dashboard-header {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.dashboard-header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+
+/* Main dashboard container */
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+
+/* Country and date range filters */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 160px;
+}
+
+.filter-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.filter-group select,
+.filter-group input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: white;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.filter-group select {
+    cursor: pointer;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+
+/* Filter buttons */
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-actions button {
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.filter-actions button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+
+/* Apply filter button */
+
+#apply-filter {
+    background-color: #2563eb;
+    color: white;
+}
+
+#apply-filter:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* Reset filter button */
+
+#reset-filter {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+#reset-filter:hover {
+    background-color: #cbd5e1;
+}
+
+
+/* Metric cards */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.metric-card {
+    background-color: white;
+    padding: 25px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-top: 4px solid;
+}
+
+.metric-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 15px;
+}
+
+.metric-card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+}
+
+
+/* Individual metric colours */
+
+.metric-card:nth-child(1) {
+    border-top-color: #2563eb;
+    color: #2563eb;
+}
+
+.metric-card:nth-child(2) {
+    border-top-color: #dc2626;
+    color: #dc2626;
+}
+
+.metric-card:nth-child(3) {
+    border-top-color: #16a34a;
+    color: #16a34a;
+}
+
+.metric-card:nth-child(4) {
+    border-top-color: #d97706;
+    color: #d97706;
+}
+
+
+/* Charts section */
+
+.charts {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.charts h2 {
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.charts p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* Chart containers */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    margin-bottom: 35px;
+}
+
+.chart-container:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Responsive tablet layout */
+
+@media screen and (max-width: 1024px) {
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-container {
+        padding: 20px;
+    }
+
+    .chart-container {
+        height: 350px;
+    }
+
+}
+
+
+/* Responsive mobile layout */
+
+@media screen and (max-width: 600px) {
+
+    .dashboard-header {
+        padding: 25px 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 22px;
+    }
+
+    .dashboard-container {
+        padding: 15px;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filter-group select,
+    .filter-group input {
+        width: 100%;
+    }
+
+    .filter-actions {
+        width: 100%;
+    }
+
+    .filter-actions button {
+        flex: 1;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .metric-card {
+        padding: 20px;
+    }
+
+    .metric-card p {
+        font-size: 26px;
+    }
+
+    .charts {
+        padding: 15px;
+    }
+
+    .charts h2 {
+        font-size: 17px;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+
+}
